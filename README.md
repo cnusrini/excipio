@@ -104,6 +104,40 @@ The core compiler and screening path is implemented; external equivalence crossw
 
 The project is intended for offline ingredient auditing and decision support, with no PHI storage or live network calls during query execution. Clinical diagnosis and prescribing decisions remain outside its scope.
 
+## Proposed EMR and e-prescribing integration
+
+The following workflow describes an integration goal, rather than a shipped EMR
+connector or a validated prescribing workflow:
+
+1. **Allergen profile alongside drug allergies.** The clinic maintains the
+   patient's patch-test contact-allergen profile alongside their existing drug
+   allergies. The integration supplies excipio with the selected package NDC and
+   relevant allergen identifiers; patient names and record identifiers are not
+   required by the screening library.
+2. **Real-time e-prescribing check.** When a dermatologist selects a topical
+   cream, cleanser, or oral medication in the EMR, the proposed integration runs
+   excipio locally on the clinic server and highlights detected excipient
+   conflicts in red before the prescription is sent to the pharmacy. The design
+   target is fully offline screening, with no patient data leaving the clinic
+   through this screening path. The proposed **< 1 ms** screening target requires
+   deployment-specific benchmarking; the existing sample benchmark does not
+   establish end-to-end EMR latency. Missing product or ingredient information
+   must remain visibly `UNKNOWN` rather than being presented as cleared.
+3. **One-click candidate swap and ecosystem handoff.** If a conflict is flagged,
+   the proposed EMR interface displays candidates with no detected matches to
+   the supplied allergen profile. A planned `derm-rx` handoff would check that a
+   topical corticosteroid candidate retains the same Class I–VII potency;
+   a planned `rx_arrow` handoff would check applicable FDA Orange Book AB-rated
+   generic-equivalence evidence. These integrations require verified source
+   mappings and are not implemented in excipio. Matching potency alone does not
+   establish interchangeability, and the final substitution requires clinical
+   and pharmacy review.
+
+**Packaging and collaboration context:** Keep excipio as an open-source
+Apache-2.0 library consumed by the EMR. The maintainer's stated H-1B planning
+scope is limited to unpaid open-source/research collaboration; this records an
+intended role, not a determination of work authorization or immigration compliance.
+
 ## Broader ecosystem context
 
 The supplied planning material describes two overlapping groups: five core medication-informatics projects and five additional candidate use cases. `fhir-derm-pa` appears in both groups. The catalog below captures their proposed roles without asserting that the other repositories are released, integrated, or available for installation.

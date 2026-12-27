@@ -1,5 +1,10 @@
 # excipio
 
+[Documentation](https://cnusrini.github.io/excipio/) ·
+[Contributor checklist](https://github.com/cnusrini/excipio/issues/1) ·
+[Good first issues](https://github.com/cnusrini/excipio/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) ·
+[CI status](https://github.com/cnusrini/excipio/actions/workflows/ci.yml?query=branch%3Adev)
+
 High-speed FDA DailyMed inactive ingredient and contact-allergen resolution engine powered by Apache Arrow.
 
 **Merry Christmas 2026!** This project began with the ecosystem planning context recorded below.
@@ -180,6 +185,14 @@ SoftwareX, JOSS, and JMLR MLOSS are mentioned in the supplied context as possibl
 **Suggested topics:** `dailymed` `fda-spl` `unii` `dermatology` `contact-dermatitis` `pharmacy` `apache-arrow` `duckdb` `rxnorm` `python`
 
 The original ecosystem context also suggests topics covering `snomed-ct`, `pathology`, `teledermatology`, `computer-vision`, `loinc`, `ucum`, `pharmacovigilance`, `hl7-fhir`, `prior-authorization`, `clinical-nlp`, and `open-science` for the corresponding projects. Repository metadata and separate ecosystem repositories are not configured by this README.
+
+## Contributing tasks
+
+See the [community contributor checklist](docs/community_checklist.md) for three
+bounded starter tasks and the larger ontology, integration, benchmark, and release
+work. The [GitHub checklist issue](https://github.com/cnusrini/excipio/issues/1) tracks ownership and links to `good first issue`
+tasks. Install dependencies once; fixture tests and queries then run offline. Cold
+dependency installation requires network access or a prepared local package cache.
 
 ## Development workflow
 

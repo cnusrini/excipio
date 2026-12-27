@@ -1,5 +1,8 @@
 # excipio
 
+[Implementation on dev](https://github.com/cnusrini/excipio/tree/dev) ·
+[Contributor checklist](https://github.com/cnusrini/excipio/issues/1)
+
 Offline DailyMed SPL ingredient auditing with explained contact-allergen matches.
 
 ```bash

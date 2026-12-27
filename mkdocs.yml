@@ -1,4 +1,5 @@
 site_name: excipio
+site_url: https://cnusrini.github.io/excipio/
 site_description: Offline DailyMed ingredient auditing
 repo_url: https://github.com/cnusrini/excipio
 strict: true
@@ -18,4 +19,5 @@ nav:
       - Screen medications: tutorials/01_screen_patient_meds.md
       - Find candidates: tutorials/02_find_allergen_free_generics.md
   - API and CLI: api_reference.md
+  - Contributing tasks: community_checklist.md
   - Release checklist: release_checklist.md

@@ -8,7 +8,9 @@
       source hashes, runtime versions, workload size, and machine details.
 - [ ] Update CHANGELOG, CITATION.cff, and .zenodo.json with actual release details.
 - [ ] Have the maintainer test `dev` and promote it to `main`.
-- [ ] Build/tag an actual release and enable GitHub Pages via Actions if desired.
+- [ ] Build/tag an actual release.
+- [x] Enable GitHub Pages via Actions; documentation is hosted at
+      https://cnusrini.github.io/excipio/.
 - [ ] Configure a Zenodo/GitHub connection and archive the exact released version;
       insert the real DOI only after assignment. No DOI or release is preclaimed.
 - [ ] Verify current publication venue instructions independently before submission.

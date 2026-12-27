@@ -13,7 +13,7 @@ import zipfile
 from collections.abc import Iterator
 from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import IO, Any, BinaryIO
+from typing import IO, Any, BinaryIO, Protocol
 
 import duckdb
 import pyarrow as pa
@@ -127,7 +127,13 @@ def _product(node: etree._Element, header: dict[str, str]) -> DrugProduct:
     )
 
 
-def parse_spl(stream: BinaryIO) -> Iterator[DrugProduct]:
+class BinaryReader(Protocol):
+    """The read-only interface used by lxml, including Windows temporary wrappers."""
+
+    def read(self, size: int = -1, /) -> bytes: ...
+
+
+def parse_spl(stream: BinaryReader) -> Iterator[DrugProduct]:
     """Parse one namespace-aware SPL, retaining at most one product subtree.
 
     DTDs and entities are rejected. Narrative sections are cleared incrementally.

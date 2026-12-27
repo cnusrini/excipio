@@ -188,6 +188,9 @@ The original ecosystem context also suggests topics covering `snomed-ct`, `patho
 
 ## Contributing tasks
 
+Join our [Discord community](https://discord.gg/DfKbAwmNG) to collaborate,
+ask open questions, and discuss ideas with other contributors.
+
 See the [community contributor checklist](docs/community_checklist.md) for three
 bounded starter tasks and the larger ontology, integration, benchmark, and release
 work. The [GitHub checklist issue](https://github.com/cnusrini/excipio/issues/1) tracks ownership and links to `good first issue`

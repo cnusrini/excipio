@@ -5,7 +5,7 @@
 [Good first issues](https://github.com/cnusrini/excipio/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) ·
 [CI status](https://github.com/cnusrini/excipio/actions/workflows/ci.yml?query=branch%3Adev)
 
-High-speed FDA DailyMed inactive ingredient and contact-allergen resolution engine powered by Apache Arrow.
+Offline Python library that turns FDA DailyMed labels into searchable ingredient data and screens medications for listed contact allergens.
 
 **Merry Christmas 2026!** This project began with the ecosystem planning context recorded below.
 
@@ -67,6 +67,56 @@ medication lists. See [fixture provenance](data/sample/PROVENANCE.json),
 [API/CLI contracts](docs/api_reference.md). Sample-scale timings do not establish
 full-DailyMed performance. Parquet reads are lazy; compressed Parquet data is not
 zero-copy Arrow memory.
+
+## Repository structure
+
+The main directories and files are listed below, with a one-line description of
+what each does.
+
+```text
+excipio/
+├── src/excipio/                    # Installable Python package and public API.
+│   ├── __init__.py                 # Exports ExcipioEngine, AllergenProfile, and the version.
+│   ├── compiler.py                 # Streams SPL XML/ZIP inputs into versioned Parquet bundles.
+│   ├── engine.py                   # Queries bundles and screens product NDCs or medication lists.
+│   ├── ontology.py                 # Resolves allergen names/UNIIs and expands avoidance groups.
+│   ├── substitution.py             # Finds screened candidates with matching strength, form, and route.
+│   ├── models.py                   # Defines typed products, profiles, screening hits, and results.
+│   ├── ndc.py                      # Normalizes unambiguous package NDCs to eleven digits.
+│   ├── cli.py                      # Provides compile, inspect, screen, alternatives, and bench commands.
+│   ├── benchmark.py                # Measures local compilation, loading, and screening performance.
+│   ├── exceptions.py               # Defines actionable parsing, bundle, allergen, and NDC errors.
+│   ├── py.typed                    # Marks the installed package as providing Python type information.
+│   └── resources/                  # Ships the versioned starter allergen YAML with the package.
+├── data/
+│   ├── sample/                     # Contains three public DailyMed XML snapshots and provenance hashes.
+│   └── ontologies/                 # Holds a reviewable copy of the packaged starter allergen vocabulary.
+├── tests/                          # Tests parsing, screening, alternatives, CLI, provenance, and the demo.
+├── demo/
+│   └── app.py                      # Runs the local Streamlit ingredient-screening interface.
+├── benchmarks/
+│   ├── bench_spl_throughput.py      # Runs the reproducible benchmark from the command line.
+│   └── results_sample.json         # Records sample timings, dependency versions, and source hashes.
+├── docs/                           # Contains ingestion, ontology, API, contributor, and release guides.
+│   ├── index.md                    # Introduces the package and its offline quickstart.
+│   └── tutorials/                  # Walks through medication screening and candidate alternatives.
+├── .github/
+│   ├── workflows/ci.yml            # Checks tests, coverage, lint, typing, documentation, and packaging.
+│   ├── workflows/docs.yml          # Builds and deploys documentation to GitHub Pages.
+│   └── ISSUE_TEMPLATE/             # Guides bug reports, feature requests, and ontology contributions.
+├── pyproject.toml                  # Configures packaging, dependencies, CLI entry point, and checks.
+├── mkdocs.yml                      # Configures the documentation site and API reference generation.
+├── REQUIREMENTS.md                 # Records requirements, implemented contracts, and known limitations.
+├── CONTRIBUTING.md                 # Explains contributor setup, verification, and the branch workflow.
+├── CODE_OF_CONDUCT.md              # Defines community participation and conduct expectations.
+├── SECURITY.md                     # Explains sensitive security reporting and input-handling boundaries.
+├── CITATION.cff                    # Supplies machine-readable software citation metadata.
+├── .zenodo.json                    # Supplies metadata for a future archived release.
+├── CHANGELOG.md                    # Tracks implemented changes and release limitations.
+├── AGENTS.md                       # Records the repository's feature-to-dev development workflow.
+├── LICENSE                         # Provides the Apache License 2.0 terms for the software.
+└── README.md                       # Explains the project, quickstart, architecture, and collaboration.
+```
 
 ## Why excipio
 

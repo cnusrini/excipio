@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "excipio"
+version = "0.1.0"
+description = "Offline DailyMed SPL ingredient extraction and contact-allergen screening"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = "Apache-2.0"
+authors = [{name = "Srinivas Babu Ratnam"}]
+dependencies = ["lxml>=5,<7", "pyarrow>=17,<24", "duckdb>=1.2,<2", "pydantic>=2.9,<3", "typer>=0.15,<1", "rich>=13,<15", "PyYAML>=6,<7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "ruff>=0.9,<1", "mypy>=1.14,<2", "types-PyYAML", "lxml-stubs", "build>=1.2,<2"]
+docs = ["mkdocs-material>=9,<10", "mkdocstrings[python]>=0.28,<2"]
+demo = ["streamlit>=1.41,<2"]
+
+[project.scripts]
+excipio = "excipio.cli:app"
+
+[project.urls]
+Repository = "https://github.com/cnusrini/excipio"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/excipio"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["excipio"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 95
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src/excipio"]
+
+[[tool.mypy.overrides]]
+module = ["pyarrow", "pyarrow.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["numpy", "numpy.*"]
+follow_imports = "skip"
+follow_imports_for_stubs = true

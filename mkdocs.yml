@@ -1,0 +1,21 @@
+site_name: excipio
+site_description: Offline DailyMed ingredient auditing
+repo_url: https://github.com/cnusrini/excipio
+strict: true
+theme:
+  name: material
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+nav:
+  - Overview: index.md
+  - Ingestion: dailymed_ingestion.md
+  - Allergen ontology: allergen_ontology.md
+  - Tutorials:
+      - Screen medications: tutorials/01_screen_patient_meds.md
+      - Find candidates: tutorials/02_find_allergen_free_generics.md
+  - API and CLI: api_reference.md
+  - Release checklist: release_checklist.md

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, cite this repository and the exact commit used."
+title: "excipio: offline DailyMed ingredient and contact-allergen auditing"
+type: software
+authors:
+  - family-names: Ratnam
+    given-names: Srinivas Babu
+repository-code: https://github.com/cnusrini/excipio
+license: Apache-2.0

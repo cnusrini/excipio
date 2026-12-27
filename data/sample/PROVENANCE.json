@@ -1,0 +1,34 @@
+{
+  "retrieved_on": "2026-12-27",
+  "source_release_date": "2026-12-25",
+  "notes": "Unmodified public DailyMed SPL XML snapshots. No images or patient data. Source label content retains its original attribution; package Apache-2.0 does not relicense third-party label content. Current-label URLs can change; pin version and hash for reproduction.",
+  "files": [
+    {
+      "file": "sample_hydrocortisone_lotion.xml",
+      "set_id": "1a27d8fa-4025-ed68-e063-6394a90a4f37",
+      "spl_version": 3,
+      "effective_time": "20260708",
+      "sha256": "fea5943e37501d131162d52df6f00f2067a703fe74466930e218f312f79c686e",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1a27d8fa-4025-ed68-e063-6394a90a4f37.xml",
+      "versioned_zip_url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?type=zip&setid=1a27d8fa-4025-ed68-e063-6394a90a4f37&version=3"
+    },
+    {
+      "file": "sample_triamcinolone_cream.xml",
+      "set_id": "5040eba2-2d00-496a-8773-66ba5440610f",
+      "spl_version": 2,
+      "effective_time": "20261218",
+      "sha256": "58ec62fd8b2da7e7a74a0fdef79289db7f94ce35dec91ab42f15c3e006b45ab4",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/5040eba2-2d00-496a-8773-66ba5440610f.xml",
+      "versioned_zip_url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?type=zip&setid=5040eba2-2d00-496a-8773-66ba5440610f&version=2"
+    },
+    {
+      "file": "sample_triamcinolone_ointment.xml",
+      "set_id": "a20baaac-002d-40ac-9c7b-f92e8ee987ea",
+      "spl_version": 5,
+      "effective_time": "20250925",
+      "sha256": "7d5506dcaf35cd7a17cd3aa121381a3ad03c6cdbec8e3a261052a0cb36bf6403",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/a20baaac-002d-40ac-9c7b-f92e8ee987ea.xml",
+      "versioned_zip_url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?type=zip&setid=a20baaac-002d-40ac-9c7b-f92e8ee987ea&version=5"
+    }
+  ]
+}

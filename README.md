@@ -4,7 +4,64 @@ High-speed FDA DailyMed inactive ingredient and contact-allergen resolution engi
 
 **Merry Christmas 2026!** This project began with the ecosystem planning context recorded below.
 
-**Status: requirements and architecture planning.** This repository currently contains the specification and project context. The parser, screening engine, CLI, browser demo, benchmarks, and integrations described here are planned capabilities. Installation instructions and measured results will follow implementation.
+**Status: v0.1.0 implementation for local evaluation.** Streaming XML/ZIP ingestion,
+versioned Parquet bundles, read-only DuckDB queries, explained screening, formulation
+candidate queries, a JSON CLI, and a local Streamlit demo are implemented. The
+bundled vocabulary is a starter panel, not a complete or endorsed NACDG series.
+Fragrance Mix I/II component mappings remain incomplete and yield `UNKNOWN` when
+no exact match is found. Candidate alternatives do not establish AB equivalence.
+
+## Quickstart
+
+Python 3.10–3.12 is supported. From a checkout of `dev` or the feature branch:
+
+```bash
+python -m venv .venv
+# macOS/Linux: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+excipio compile data/sample excipio_bundle --release-date 2026-12-25
+excipio screen 71297-0010-01 --allergen "propylene glycol" --bundle excipio_bundle
+excipio inspect --bundle excipio_bundle --verify
+pytest --cov=excipio
+```
+
+The real hydrocortisone lotion fixture above returns `FLAGGED` for propylene glycol.
+Queries use only the compiled bundle. `--release-date` records the supplied source
+snapshot date; it does not download or verify a release. No PyPI release is claimed.
+
+```python
+from excipio import AllergenProfile, ExcipioEngine
+from excipio.substitution import find_alternatives
+
+profile = AllergenProfile(allergens=["propylene glycol"])
+with ExcipioEngine.load("excipio_bundle", verify_integrity=True) as engine:
+    result = engine.screen_ndc("71297-0010-01", profile)
+    print(result.model_dump_json(indent=2))
+    candidates = find_alternatives(engine, "71297-0010-01", profile)
+    # This small fixture bundle may contain no comparable alternatives.
+```
+
+`SAFE` means no listed ingredient matched the specified starter vocabulary.
+`FLAGGED` includes exact matches and configured avoidance-group matches with their
+rationale. `UNKNOWN` covers missing products, unresolved ingredients, ambiguous
+NDC mappings, and incomplete selected allergen mappings. A bare ten-digit NDC is
+ambiguous: supply its original hyphens or an eleven-digit package NDC.
+
+### Browser demo and benchmarks
+
+```bash
+python -m pip install -e ".[demo]"
+streamlit run demo/app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
+excipio bench data/sample --release-date 2026-12-25 --iterations 20
+```
+
+Use package NDCs and allergen names only in the demo. The demo does not persist
+medication lists. See [fixture provenance](data/sample/PROVENANCE.json),
+[recorded sample timings](benchmarks/results_sample.json), and the
+[API/CLI contracts](docs/api_reference.md). Sample-scale timings do not establish
+full-DailyMed performance. Parquet reads are lazy; compressed Parquet data is not
+zero-copy Arrow memory.
 
 ## Why excipio
 
@@ -12,12 +69,12 @@ Medications contain active ingredients and inactive excipients, including preser
 
 The motivating use case is a clinician checking a cream, ointment, lotion, or systemic medication against a patch-test allergen profile. Active-ingredient allergy checks alone may leave excipient-related questions unanswered. Public DailyMed Structured Product Labeling (SPL) XML provides ingredient information that excipio aims to make easier to inspect across products.
 
-The planned engine will:
+The engine provides:
 
 - Stream SPL XML from directories and ZIP archives, extracting active and inactive ingredients with FDA Unique Ingredient Identifier (UNII) codes and product/package National Drug Codes (NDCs).
 - Compile normalized, Zstandard-compressed Parquet tables for local Apache Arrow and DuckDB queries, preserving source and build provenance.
 - Match inactive ingredients against curated patch-test allergen mappings, with configurable, explained expansion rules for related substances.
-- Identify candidate products without matches to a supplied allergen profile, using verified equivalence and vehicle information where available.
+- Identify candidate products without matches to a supplied allergen profile, requiring matching disclosed active strength, dosage form, and route; equivalence is not inferred.
 - Support offline Python and CLI workflows, plus a lightweight Streamlit demo for medication-list screening and candidate alternatives.
 
 See [REQUIREMENTS.md](REQUIREMENTS.md) for the proposed architecture, repository structure, and functional requirements.
@@ -38,7 +95,7 @@ flowchart LR
     CROSSWALK["Verified NDC / RxCUI and equivalence data"] -.-> CANDIDATES
 ```
 
-This diagram describes the intended design, not an implemented pipeline. RxNorm and Orange Book equivalence data would require separate, verified crosswalks; SPL ingredient extraction alone does not establish therapeutic equivalence. A product with no detected match is not a guarantee of clinical safety or suitability. Missing ingredients, unresolved identifiers, incomplete labels, and the limits of panel mappings must remain visible in screening results.
+The core compiler and screening path is implemented; external equivalence crosswalks remain proposed integrations. RxNorm and Orange Book equivalence data would require separate, verified crosswalks; SPL ingredient extraction alone does not establish therapeutic equivalence. A product with no detected match is not a guarantee of clinical safety or suitability. Missing ingredients, unresolved identifiers, incomplete labels, and the limits of panel mappings must remain visible in screening results.
 
 The project is intended for offline ingredient auditing and decision support, with no PHI storage or live network calls during query execution. Clinical diagnosis and prescribing decisions remain outside its scope.
 
@@ -110,7 +167,7 @@ The planning material proposes the following engineering artifacts for an initia
 - Hosted API documentation and tutorials, plus contribution, conduct, and security guidance.
 - Versioned releases, citation metadata, archival metadata, and a persistent archive identifier when available.
 
-These are project goals, not a claim that the artifacts already exist. The `< 50 ms` initialization, `< 5 ms` medication-list screening, and fast offline test targets in the planning material remain unmeasured; benchmark workloads and environments must be specified before evaluating them.
+The local package, fixtures, benchmark runner, CI configuration, documentation sources, and governance files are included. Hosted documentation, archive DOI assignment, and external release publication require maintainer setup. The `< 50 ms` initialization, `< 5 ms` medication-list screening, and fast offline test targets in the planning material are measured only on the small fixture workload in the benchmark artifact; full-scale validation remains outstanding.
 
 SoftwareX, JOSS, and JMLR MLOSS are mentioned in the supplied context as possible publication venues. Assertions of “100% novelty,” absence of competing tools, journal-specific mandatory artifacts, publication fees, and submission timing have not been independently verified and are not established project facts. A literature review and current venue guidance are needed before making publication claims. Public data availability also does not by itself establish redistribution rights for every terminology, ontology, or image dataset.
 

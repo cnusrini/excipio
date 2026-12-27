@@ -1,0 +1,136 @@
+schema_version: '1'
+version: 2026.12.27-starter
+description: Starter contact-allergen vocabulary, not the complete or endorsed NACDG
+  panel. Avoidance groups are conservative flags and are not evidence of clinical
+  cross-reactivity. Name-only entries need source-verified UNII curation.
+expansion_groups:
+- parabens
+- formaldehyde_releasers
+allergens:
+- id: propylene_glycol
+  name: Propylene glycol
+  uniis:
+  - 6DC9Q167V3
+  synonyms:
+  - 1,2-propanediol
+  - PG
+  group: propylene_glycol
+  source: https://precision.fda.gov/uniisearch/srs/unii/6DC9Q167V3
+- id: methylparaben
+  name: Methylparaben
+  uniis:
+  - A2I8C7HI9T
+  synonyms:
+  - methyl paraben
+  group: parabens
+  source: https://precision.fda.gov/uniisearch/srs/unii/A2I8C7HI9T
+- id: propylparaben
+  name: Propylparaben
+  uniis:
+  - Z8IX2SC1OH
+  synonyms:
+  - propyl paraben
+  group: parabens
+  source: https://precision.fda.gov/uniisearch/srs/unii/Z8IX2SC1OH
+- id: ethylparaben
+  name: Ethylparaben
+  uniis:
+  - 14255EXE39
+  synonyms:
+  - ethyl paraben
+  group: parabens
+  source: https://precision.fda.gov/uniisearch/srs/unii/14255EXE39
+- id: butylparaben
+  name: Butylparaben
+  uniis:
+  - 3QPI1U3FV8
+  synonyms:
+  - butyl paraben
+  group: parabens
+  source: https://precision.fda.gov/uniisearch/srs/unii/3QPI1U3FV8
+- id: benzyl_alcohol
+  name: Benzyl alcohol
+  uniis:
+  - LKG8494WBH
+  synonyms:
+  - phenylmethanol
+  group: benzyl_alcohol
+  source: https://precision.fda.gov/uniisearch/srs/unii/LKG8494WBH
+- id: formaldehyde
+  name: Formaldehyde
+  uniis:
+  - 1HG84L3525
+  synonyms:
+  - formalin
+  group: formaldehyde_releasers
+  source: https://precision.fda.gov/uniisearch/srs/unii/1HG84L3525
+- id: quaternium_15
+  name: Quaternium-15
+  uniis:
+  - E40U03LEM0
+  - LIT014L4RH
+  - 2W5B4VJ152
+  synonyms:
+  - quaternium 15
+  group: formaldehyde_releasers
+  source: https://precision.fda.gov/uniisearch/srs/unii/E40U03LEM0
+- id: dmdm_hydantoin
+  name: DMDM hydantoin
+  uniis:
+  - BYR0546TOW
+  synonyms:
+  - dimethylol dimethyl hydantoin
+  group: formaldehyde_releasers
+  source: https://precision.fda.gov/uniisearch/srs/unii/BYR0546TOW
+- id: bronopol
+  name: Bronopol
+  uniis:
+  - 6PU1E16C9W
+  synonyms:
+  - 2-bromo-2-nitropropane-1,3-diol
+  group: formaldehyde_releasers
+  source: https://precision.fda.gov/uniisearch/srs/unii/6PU1E16C9W
+- id: diazolidinyl_urea
+  name: Diazolidinyl urea
+  uniis:
+  - H5RIZ3MPW4
+  synonyms:
+  - Germall II
+  group: formaldehyde_releasers
+  source: https://precision.fda.gov/uniisearch/srs/unii/H5RIZ3MPW4
+- id: imidazolidinyl_urea
+  name: Imidazolidinyl urea
+  uniis:
+  - M629807ATL
+  synonyms:
+  - imidurea
+  - Germall 115
+  group: formaldehyde_releasers
+  source: https://precision.fda.gov/uniisearch/srs/unii/M629807ATL
+- id: lanolin_alcohols
+  name: Lanolin alcohols
+  uniis:
+  - 884C3FA9HE
+  synonyms:
+  - wool alcohols
+  group: lanolin_alcohols
+  source: https://precision.fda.gov/uniisearch/srs/unii/884C3FA9HE
+- id: sorbitan_sesquioleate
+  name: Sorbitan sesquioleate
+  uniis:
+  - 0W8RRI5W5A
+  synonyms: []
+  group: sorbitan_sesquioleate
+  source: https://precision.fda.gov/uniisearch/srs/unii/0W8RRI5W5A
+- id: fragrance_mix_i
+  name: Fragrance Mix I
+  uniis: []
+  synonyms: []
+  group: fragrance_mix_i
+  source: User-supplied requirements; mixture components not yet mapped
+- id: fragrance_mix_ii
+  name: Fragrance Mix II
+  uniis: []
+  synonyms: []
+  group: fragrance_mix_ii
+  source: User-supplied requirements; mixture components not yet mapped

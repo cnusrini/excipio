@@ -8,7 +8,7 @@
 **License:** Apache License 2.0 (`SPDX-License-Identifier: Apache-2.0`)  
 **Repository Visibility:** **Public**
 
-> Specification status: This document records the supplied requirements. The supplied detailed functional requirements end at FR-08. Detailed substitution behavior, CLI/API contracts, and archival/reproducibility checklists remain to be specified. Performance figures below are acceptance targets, not measured results. Clinical mappings and public fixture provenance require verification before implementation or release.
+> Specification status: The initial implementation and its tested contracts are recorded in Section 5. This document also preserves the supplied requirements. The supplied detailed functional requirements end at FR-08. Detailed substitution behavior, CLI/API contracts, and archival/reproducibility checklists remain to be specified. Performance figures below are acceptance targets, not measured results. Clinical mappings and public fixture provenance require verification before implementation or release.
 
 ---
 
@@ -133,3 +133,54 @@ excipio/
 * **License:** `Apache License 2.0`
 * **GitHub About Description:** `Streaming FDA DailyMed SPL XML parser & Apache Arrow graph linking drug inactive excipients (UNII) to patch-test contact allergens for dermatology and pharmacy safety.`
 * **Topics:** `dailymed` `fda-spl` `unii` `dermatology` `contact-dermatitis` `pharmacy` `apache-arrow` `duckdb` `rxnorm` `python`
+
+
+## 5. Initial implementation contracts and traceability
+
+The package is implemented at version `0.1.0` for local evaluation. This is not a
+clinical validation claim or a published release announcement.
+
+| Requirement | Implemented behavior and limits |
+| --- | --- |
+| FR-01 | Namespace-aware `iterparse`, directory/XML/ZIP ingestion, product subtree clearing, product/package and label metadata extraction. |
+| FR-02 | Active/inactive classification, UNII validation, disclosed quantities and explicit data-quality issues. |
+| FR-03 | Zstd Parquet, disk-backed deduplication, latest label selection, per-file hashes, schema/build metadata, guarded transactional replacement. |
+| FR-04 | Versioned starter YAML with exact identifiers and synonyms; not a complete or endorsed NACDG series. Fragrance Mix I/II component coverage remains incomplete. |
+| FR-05 | Configurable, explained conservative paraben and formaldehyde-releaser avoidance groups. These are policy flags, not universal clinical cross-reactivity claims. |
+| FR-06 | Relocatable lazy Parquet queries through a read-only DuckDB connection; memory-mapped Arrow footer validation. Compressed Parquet arrays are not zero-copy mapped. Sample timings are recorded; full-DailyMed targets remain unvalidated. |
+| FR-07 | Single/batch screening, typed JSON output, order/duplicate preservation, exact/group rationale, ontology version, and additional `UNKNOWN` status for incomplete or ambiguous inputs. |
+| FR-08 | Same-active/strength/form/route candidate finder and local Streamlit demo. RxCUI integration, Orange Book AB evidence, and interchangeable vehicle alternatives are not yet supplied. No therapeutic-equivalence approval is inferred. |
+
+### 5.1 Screening and substitution contracts
+
+- `AllergenProfile(allergens=[...], include_cross_reactors=True)` accepts curated
+  names, aliases, or UNIIs. Empty and unresolvable profiles fail explicitly.
+- `ExcipioEngine.load(path, ontology=None, verify_integrity=False)` validates file
+  inventory, Parquet schemas and metadata. Full SHA-256 verification is optional.
+  Use the engine as a context manager, with one instance per calling thread.
+- Package NDCs accept unambiguous original hyphenation or 11 digits. Bare 10-digit
+  values fail instead of guessing their segmentation.
+- `SAFE` means no detected listed match and no blocking data issue; it is not
+  clinical clearance. `FLAGGED` means at least one hit (issues can still coexist).
+  `UNKNOWN` covers absent products, ambiguous mappings, missing ingredient data,
+  and incomplete selected allergen mappings.
+- `find_alternatives(engine, ndc_code, allergens, include_cross_reactors=True)`
+  requires one uniquely identified source and complete active quantities, form,
+  and routes. Candidates match all these constraints and require `SAFE` screening.
+  Therapeutic equivalence is explicitly not established.
+- CLI contracts and the public Python reference are in `docs/api_reference.md`.
+  Commands emit JSON; errors exit 2. Screening statuses are data, not exit codes.
+
+### 5.2 Verification and archival
+
+`tests/` exercises real public label snapshots and explicitly synthetic product
+variants offline. `benchmarks/` records sample timing and environment data;
+`data/sample/PROVENANCE.json` pins source identifiers, label versions and hashes.
+CI is configured for Python 3.10–3.12 on Linux, macOS and Windows with a >=95%
+branch-inclusive coverage gate. Local checks do not by themselves establish that
+all remote matrix jobs passed; consult the Actions run for the pushed commit.
+
+See `docs/release_checklist.md` for build, validation, documentation hosting,
+citation and archival tasks. Clinical validation, full-scale benchmarks, hosted
+Pages enablement, external terminology crosswalks, a formal tagged release, and
+Zenodo DOI assignment remain separate release/integration work.

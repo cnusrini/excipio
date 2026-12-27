@@ -1,0 +1,9 @@
+{
+  "title": "excipio: offline DailyMed ingredient and contact-allergen auditing",
+  "upload_type": "software",
+  "description": "Streaming SPL compilation and explained local ingredient screening. Starter vocabulary; no clinical safety or therapeutic equivalence guarantee.",
+  "creators": [{"name": "Ratnam, Srinivas Babu"}],
+  "license": "Apache-2.0",
+  "keywords": ["dailymed", "unii", "dermatology", "pharmacy", "apache-arrow"],
+  "related_identifiers": [{"identifier": "https://github.com/cnusrini/excipio", "relation": "isSupplementTo", "scheme": "url"}]
+}

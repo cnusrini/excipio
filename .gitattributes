@@ -1,0 +1,2 @@
+# Keep public source-label snapshots byte-for-byte intact for provenance hashes.
+data/sample/*.xml -text -whitespace

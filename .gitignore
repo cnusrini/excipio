@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local compiled label bundles and editable environments
+excipio_bundle/
+*.duckdb.wal

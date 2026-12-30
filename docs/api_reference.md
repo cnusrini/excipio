@@ -22,6 +22,23 @@ interfaces. The engine context manager closes its read-only database connection.
 Use one engine per calling thread. Bundle loading defaults to metadata/footer
 validation; `verify_integrity=True` is the full artifact checksum mode.
 
+Two input errors, with the bundle built from the public sample labels in `data/sample`:
+
+```console
+$ excipio screen 7129701001 --allergen "propylene glycol" --bundle excipio_bundle
+Error: Invalid or ambiguous package NDC: '7129701001'; use hyphens or NDC-11
+$ echo $?
+2
+$ excipio screen 71297-010-01 --allergen "unobtainium" --bundle excipio_bundle
+Error: Unknown allergen: 'unobtainium'; supply a curated panel
+$ echo $?
+2
+```
+
+Nothing is written to stdout in either case. Pass a ten-digit NDC with its original
+hyphens (`71297-010-01`) or as NDC-11 (`71297001001`). The
+[screening tutorial](tutorials/01_screen_patient_meds.md) walks through each case.
+
 ## Status and identity
 
 `SAFE`: no matched listed inactive ingredients and no known blocking data issue.

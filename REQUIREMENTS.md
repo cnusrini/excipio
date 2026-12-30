@@ -182,6 +182,6 @@ all remote matrix jobs passed; consult the Actions run for the pushed commit.
 
 See `docs/release_checklist.md` for build, validation, documentation hosting,
 citation and archival tasks. GitHub Pages documentation is enabled at https://cnusrini.github.io/excipio/ and
-Issue #1 tracks the community checklist with three linked good-first-issue tasks.
+Issue #1 tracks the community checklist with linked beginner tasks and the follow-on contributor backlog.
 Clinical validation, full-scale benchmarks, external terminology crosswalks, a
 formal tagged release, and Zenodo DOI assignment remain separate integration work.

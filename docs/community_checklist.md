@@ -8,13 +8,13 @@ guide before starting, and use public or synthetic data only.
 
 ## Beginner-friendly tasks
 
-These tasks are intended to be tracked individually with the `good first issue`
-label so contributors can pick a bounded change.
+Each task is tracked individually with the `good first issue` label so
+contributors can pick a bounded change. Completed work remains listed for context.
 
-- [ ] **[Document input-format errors (#2)](https://github.com/cnusrini/excipio/issues/2).** Add a tutorial example for an ambiguous
+- [x] **[Document input-format errors (#2)](https://github.com/cnusrini/excipio/issues/2).** Add a tutorial example for an ambiguous
   bare NDC-10, its valid hyphenated form, and an unknown allergen name. Explain how
   to read stderr and exit code 2 without implying clinical clearance.
-  Acceptance: examples match the existing CLI behavior and strict docs build passes.
+  Completed in [PR #5](https://github.com/cnusrini/excipio/pull/5), merged through `main`.
 - [ ] **[Test nested package containers (#3)](https://github.com/cnusrini/excipio/issues/3).** Add a synthetic SPL fixture containing
   two package levels and assert both package NDCs remain associated with their
   own product; a source-ingredient NDC must not become a package link.
@@ -24,16 +24,33 @@ label so contributors can pick a bounded change.
   Acceptance: examples are generated from the local fixtures, identify their
   bounded meaning, and introduce no patient data or fabricated clinical results.
 
+- [ ] **[Custom allergen panel walkthrough (#6)](https://github.com/cnusrini/excipio/issues/6).** Add a complete
+  limited teaching panel and show local YAML loading through the Python API and CLI.
+  Acceptance: required schema fields, sources, versions, group behavior, and mapping
+  limits are explained; examples run offline and the strict docs build passes.
+- [ ] **[Active ingredient role coverage (#7)](https://github.com/cnusrini/excipio/issues/7).** Add synthetic
+  ACTIB/ACTIM/ACTIR cases that preserve role, UNII, and quantities, plus a contrast
+  showing that an active-only ingredient is excluded from inactive screening hits.
+  Acceptance: focused regression tests pass without modifying public snapshots.
+
 ## Follow-on work
 
-- [ ] Review fragrance-mix component mappings using primary identity sources;
-  preserve `UNKNOWN` behavior until coverage is explicit and reviewed.
-- [ ] Define an offline RxNorm/Orange Book crosswalk contract before claiming
-  therapeutic equivalence or AB-rated substitution.
-- [ ] Benchmark a larger pinned label snapshot and document peak-memory behavior,
-  hardware, versions, commands, and source hashes.
-- [ ] Review release metadata and follow the archival checklist before tagging a
-  formal release or requesting a DOI.
+These issues include a problem statement, suggested files, acceptance criteria,
+and the `help wanted` label. The compiler conflict issue is labeled `bug`; the
+others are scoped enhancements. Creating an issue does not mean its capability
+has been implemented.
+
+| Issue | Area | Intended outcome |
+| --- | --- | --- |
+| [#8](https://github.com/cnusrini/excipio/issues/8) | Compiler correctness | Reject incompatible document-level product sets sharing the same label version. |
+| [#9](https://github.com/cnusrini/excipio/issues/9) | Ontology schema | Model mixture components and explicit completeness before expanding fragrance screening. |
+| [#10](https://github.com/cnusrini/excipio/issues/10) | Offline integration | Specify versioned local terminology and equivalence evidence with source provenance. |
+| [#11](https://github.com/cnusrini/excipio/issues/11) | Query performance | Filter and screen formulation candidates in batches instead of loading every product. |
+| [#12](https://github.com/cnusrini/excipio/issues/12) | Reproducibility | Include exact bundle and ontology content identifiers in exported screening results. |
+| [#13](https://github.com/cnusrini/excipio/issues/13) | Benchmarks | Measure larger pinned workloads, cold/warm timings, and peak resident memory. |
+
+- [ ] Review release metadata and follow the [archival checklist](release_checklist.md)
+  before tagging a formal release or requesting a DOI.
 
 ## Local contributor checks
 
